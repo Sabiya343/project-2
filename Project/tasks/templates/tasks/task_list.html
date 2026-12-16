@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Your tasks{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">YOUR WORKSPACE</p>
+        <h1>Make room for <span class="text-accent">what matters.</span></h1>
+        <p class="page-intro">Keep your next steps clear and your progress in view.</p>
+    </div>
+    <a class="button" href="{% url 'tasks:create' %}"><span aria-hidden="true">＋</span> Add a task</a>
+</section>
+
+<section class="stats-grid" aria-label="Task summary">
+    <article class="stat-card">
+        <span class="stat-label">All tasks</span>
+        <strong class="stat-value">{{ total_count }}</strong>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">Completed</span>
+        <strong class="stat-value">{{ completed_count }}</strong>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">Still to do</span>
+        <strong class="stat-value">{{ pending_count }}</strong>
+    </article>
+</section>
+
+<section class="task-section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">YOUR LIST</p>
+            <h2>Tasks</h2>
+        </div>
+        {% if tasks %}
+            <span class="task-count">{{ total_count }} item{{ total_count|pluralize }}</span>
+        {% endif %}
+    </div>
+
+    {% if tasks %}
+        <div class="task-list">
+            {% for task in tasks %}
+                <article class="task-card{% if task.completed %} task-card-complete{% endif %}">
+                    <div class="task-marker" aria-hidden="true">
+                        {% if task.completed %}✓{% else %}<span></span>{% endif %}
+                    </div>
+                    <div class="task-main">
+                        <div class="task-title-row">
+                            <h3>{{ task.title }}</h3>
+                            {% if task.completed %}
+                                <span class="status status-done">Done</span>
+                            {% else %}
+                                <span class="status status-open">In progress</span>
+                            {% endif %}
+                        </div>
+                        {% if task.description %}
+                            <p class="task-description">{{ task.description|linebreaksbr }}</p>
+                        {% endif %}
+                        <div class="task-meta">
+                            {% if task.due_date %}
+                                <span class="due-date">Due {{ task.due_date|date:"M j, Y" }}</span>
+                            {% else %}
+                                <span>No due date</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="task-actions">
+                        <a class="text-button" href="{% url 'tasks:update' task.id %}">Edit</a>
+                        <a class="text-button text-danger" href="{% url 'tasks:delete' task.id %}">Delete</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">✦</div>
+            <h3>Your list starts here</h3>
+            <p>Add one task you want to move forward today.</p>
+            <a class="button" href="{% url 'tasks:create' %}">Create your first task</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

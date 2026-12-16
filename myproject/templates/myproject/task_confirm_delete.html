@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete task{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <a class="back-link" href="{% url 'tasks' %}">← Back to tasks</a>
+    <div class="form-card confirm-card">
+        <div class="warning-icon" aria-hidden="true">!</div>
+        <p class="eyebrow">PLEASE CONFIRM</p>
+        <h1>Delete this task?</h1>
+        <p class="form-intro">“{{ task.title }}” will be permanently removed from your list.</p>
+        <form method="post" class="form-actions">
+            {% csrf_token %}
+            <a class="button button-quiet" href="{% url 'tasks' %}">Keep task</a>
+            <button class="button button-danger" type="submit">Delete task</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
